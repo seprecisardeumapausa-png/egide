@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Égide</title>
+    <link rel="icon" type="image/png" href="egide-leao.png">
+    <link rel="apple-touch-icon" href="egide-leao.png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand-mark" src="egide-leao.png" alt="Égide" width="64" height="64">
+          <div>
+            <p class="eyebrow">Organizador pessoal</p>
+            <h1>Égide</h1>
+          </div>
+        </div>
+        <button class="ghost-button" id="resetDemoButton" type="button" title="Recarregar exemplo">
+          <span aria-hidden="true">↺</span>
+          <span>Exemplo</span>
+        </button>
+      </header>
+
+      <section class="month-panel" aria-labelledby="monthTitle">
+        <div>
+          <p class="eyebrow">Este mes</p>
+          <h2 id="monthTitle">Resumo</h2>
+        </div>
+        <label class="income-field">
+          <span>Entrada prevista</span>
+          <input id="incomeInput" type="number" min="0" step="0.01" inputmode="decimal">
+        </label>
+      </section>
+
+      <section class="summary-grid" aria-label="Resumo financeiro">
+        <article class="metric">
+          <span>Contas abertas</span>
+          <strong id="openBillsTotal">R$ 0,00</strong>
+        </article>
+        <article class="metric">
+          <span>Compras planejadas</span>
+          <strong id="plannedPurchasesTotal">R$ 0,00</strong>
+        </article>
+        <article class="metric metric-balance">
+          <span>Sobra prevista</span>
+          <strong id="projectedBalance">R$ 0,00</strong>
+        </article>
+      </section>
+
+      <section class="charts-grid" aria-label="Graficos de pizza">
+        <article class="chart-card">
+          <div>
+            <p class="eyebrow">Grafico pizza</p>
+            <h2>Destino do dinheiro</h2>
+          </div>
+          <div class="chart-body">
+            <div class="pie-chart" id="moneyPie" role="img" aria-label="Grafico de destino do dinheiro">
+              <span id="moneyPieLabel">0%</span>
+            </div>
+            <div class="chart-legend" id="moneyLegend"></div>
+          </div>
+        </article>
+        <article class="chart-card">
+          <div>
+            <p class="eyebrow">Grafico pizza</p>
+            <h2>Contas do mes</h2>
+          </div>
+          <div class="chart-body">
+            <div class="pie-chart" id="billsPie" role="img" aria-label="Grafico de status das contas">
+              <span id="billsPieLabel">0%</span>
+            </div>
+            <div class="chart-legend" id="billsLegend"></div>
+          </div>
+        </article>
+      </section>
+
+      <nav class="tabs" aria-label="Secoes do app">
+        <button class="tab-button active" type="button" data-tab="bills">Contas</button>
+        <button class="tab-button" type="button" data-tab="purchases">Compras</button>
+        <button class="tab-button" type="button" data-tab="life">Vida</button>
+      </nav>
+
+      <section class="workspace">
+        <article class="panel active" id="billsPanel" data-panel="bills">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Pagamentos</p>
+              <h2>Contas do mes</h2>
+            </div>
+          </div>
+          <form class="quick-form" id="billForm" autocomplete="off">
+            <label>
+              <span>Conta</span>
+              <input id="billName" name="name" type="text" placeholder="Aluguel, internet..." required>
+            </label>
+            <label>
+              <span>Valor</span>
+              <input id="billAmount" name="amount" type="number" min="0" step="0.01" inputmode="decimal" required>
+            </label>
+            <label>
+              <span>Vence</span>
+              <input id="billDue" name="due" type="date" required>
+            </label>
+            <button class="primary-button" type="submit">Adicionar</button>
+          </form>
+          <div class="list" id="billsList"></div>
+        </article>
+
+        <article class="panel" id="purchasesPanel" data-panel="purchases">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Desejos com plano</p>
+              <h2>Compras futuras</h2>
+            </div>
+          </div>
+          <form class="quick-form" id="purchaseForm" autocomplete="off">
+            <label>
+              <span>Item</span>
+              <input id="purchaseName" name="name" type="text" placeholder="Celular, curso..." required>
+            </label>
+            <label>
+              <span>Valor</span>
+              <input id="purchaseAmount" name="amount" type="number" min="0" step="0.01" inputmode="decimal" required>
+            </label>
+            <label>
+              <span>Prioridade</span>
+              <select id="purchasePriority" name="priority">
+                <option value="alta">Alta</option>
+                <option value="media" selected>Media</option>
+                <option value="baixa">Baixa</option>
+              </select>
+            </label>
+            <button class="primary-button" type="submit">Adicionar</button>
+          </form>
+          <div class="list" id="purchasesList"></div>
+        </article>
+
+        <article class="panel" id="lifePanel" data-panel="life">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Prioridades</p>
+              <h2>Vida pessoal</h2>
+            </div>
+          </div>
+          <form class="quick-form life-form" id="taskForm" autocomplete="off">
+            <label>
+              <span>Prioridade</span>
+              <input id="taskName" name="name" type="text" placeholder="Resolver documento, treinar..." required>
+            </label>
+            <button class="primary-button" type="submit">Adicionar</button>
+          </form>
+          <div class="list" id="tasksList"></div>
+        </article>
+      </section>
+    </main>
+
+    <template id="emptyTemplate">
+      <div class="empty-state">
+        <strong></strong>
+        <span></span>
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
